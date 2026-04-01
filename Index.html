@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Brasca Nnamdi C. — Electrical &amp; Electronics Engineering student and Frontend Systems Architect. Building high-performance digital infrastructure at the intersection of hardware logic and elegant interfaces.">
+    <title>Brasca Codes | Systems Engineer &amp; Frontend Architect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap');
+        
+        :root {
+            --bg-primary: #050505;
+            --bg-secondary: #080808;
+            --text-primary: #ffffff;
+            --text-secondary: #a3a3a3;
+            --glass-bg: rgba(255, 255, 255, 0.035);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --accent: #00d4ff;
+        }
+        
+        .light {
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --text-primary: #111111;
+            --text-secondary: #525252;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(0, 0, 0, 0.08);
+            --accent: #00b8e0;
+        }
+        
+        * {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+        
+        .hero-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+        }
+        
+        .glass:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(0, 212, 255, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 212, 255, 0.2);
+        }
+        
+        .light .glass:hover {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: rgba(0, 184, 224, 0.3);
+        }
+        
+        .section-header::after {
+            content: '';
+            position: absolute;
+            width: 64px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            bottom: -14px;
+            left: 0;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        #custom-cursor {
+            width: 14px;
+            height: 14px;
+            background: transparent;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            mix-blend-mode: difference;
+            display: none;
+        }
+        
+        @media (min-width: 1024px) {
+            #custom-cursor {
+                display: block;
+            }
+        }
+        
+        .skill-bar-bg {
+            height: 7px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+        
+        .light .skill-bar-bg {
+            background: rgba(255, 255, 255, 0.7);
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #d4af37);
+            width: 0;
+            transition: width 2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 0 12px rgba(0, 212, 255, 0.6);
+        }
+        
+        .project-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 40px 60px -20px rgba(0, 212, 255, 0.25);
+        }
+        
+        .social-button {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .social-button:hover {
+            transform: scale(1.12) rotate(8deg);
+        }
+        
+        .mobile-menu {
+            animation: slideDown 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero-text {
+            font-size: 2.75rem;
+            line-height: 1;
+        }
+        
+        @media (min-width: 640px) {
+            .hero-text {
+                font-size: 3.5rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .hero-text {
+                font-size: 5.75rem;
+            }
+        }
+    </style>
+</head>
+<body class="relative">
+    
+    <div id="custom-cursor"></div>
+
+    <!-- NAVIGATION -->
+    <nav class="glass sticky top-0 z-50 py-5 px-5 sm:px-8 lg:px-12 border-b border-white/5">
+        <div class="max-w-screen-2xl mx-auto flex items-center justify-between">
+            
+            <div class="flex items-center gap-x-1">
+                <span class="text-3xl sm:text-4xl font-bold hero-font tracking-[-2px]" style="color: var(--text-primary);">BRASCAC</span>
+                <span class="text-3xl sm:text-4xl font-bold hero-font tracking-[-2px] text-[var(--accent)]">ODES</span>
+            </div>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center gap-x-10 text-sm font-medium uppercase tracking-widest" style="color: var(--text-secondary);">
+                <a href="#about" class="hover:text-[var(--accent)]">Identity</a>
+                <a href="#education" class="hover:text-[var(--accent)]">Credentials</a>
+                <a href="#experience" class="hover:text-[var(--accent)]">Experience</a>
+                <a href="#skills" class="hover:text-[var(--accent)]">Expertise</a>
+                <a href="#projects" class="hover:text-[var(--accent)]">Work</a>
+                <a href="#testimonials" class="hover:text-[var(--accent)]">References</a>
+            </div>
+
+            <div class="flex items-center gap-x-3">
+                <a href="brasca-cv.pdf" download 
+                   class="hidden sm:flex items-center px-6 py-3 rounded-3xl border border-white/20 hover:border-white/40 text-xs font-semibold uppercase tracking-widest hover:bg-white/5">
+                    <i class="fa-solid fa-download mr-2"></i>
+                    <span>Dossier</span>
+                </a>
+                
+                <!-- Theme Toggle -->
+                <button id="theme-toggle" 
+                        class="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center text-xl rounded-3xl glass hover:scale-110">
+                    <i id="theme-icon" class="fa-solid fa-moon"></i>
+                </button>
+                
+                <button id="mobile-menu-btn"
+                        class="lg:hidden w-11 h-11 flex items-center justify-center text-2xl">
+                    <i id="hamburger-icon" class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden mobile-menu glass mt-3 mx-4 sm:mx-6 rounded-3xl py-6 px-8 text-sm font-medium uppercase tracking-widest">
+            <div class="flex flex-col gap-y-6" style="color: var(--text-secondary);">
+                <a href="#about" class="hover:text-[var(--accent)]">Identity</a>
+                <a href="#education" class="hover:text-[var(--accent)]">Credentials</a>
+                <a href="#experience" class="hover:text-[var(--accent)]">Experience</a>
+                <a href="#skills" class="hover:text-[var(--accent)]">Expertise</a>
+                <a href="#projects" class="hover:text-[var(--accent)]">Work</a>
+                <a href="#testimonials" class="hover:text-[var(--accent)]">References</a>
+                <div class="pt-6 border-t border-white/10">
+                    <a href="#contact" class="block text-center bg-[var(--accent)] text-black py-4 rounded-3xl font-semibold text-sm tracking-widest">Start a Project</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="min-h-screen flex items-center px-5 sm:px-8 lg:px-12 relative overflow-hidden">
+        <div class="max-w-screen-2xl mx-auto grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-7 space-y-8 lg:space-y-10">
+                <div class="inline-flex items-center gap-x-3 px-5 py-2 text-sm rounded-3xl glass">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    Systems Engineer • Frontend Architect
+                </div>
+                
+                <h1 class="hero-text font-bold hero-font tracking-[-3px] leading-none">
+                    Brasca Nnamdi<br>
+                    <span class="bg-gradient-to-r from-[var(--accent)] via-[var(--text-primary)] to-[#d4af37] bg-clip-text text-transparent">C.</span>
+                </h1>
+                
+                <p class="max-w-lg text-lg sm:text-xl" style="color: var(--text-secondary);">
+                    I engineer elegant systems where electrical precision meets digital intuition. 
+                    Currently building scalable frontend architectures at MOUAU while pursuing B.Eng Electrical &amp; Electronics Engineering.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#contact" 
+                       class="inline-flex items-center justify-center bg-white text-black hover:bg-[var(--accent)] hover:text-black px-8 sm:px-10 h-14 rounded-3xl font-semibold text-base shadow-lg">
+                        Start a Project
+                    </a>
+                    
+                    <a href="#projects" 
+                       class="inline-flex items-center gap-x-3 px-8 h-14 rounded-3xl border border-white/30 hover:border-white/60 font-medium">
+                        <span class="uppercase tracking-widest text-sm">Explore work</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="flex flex-wrap items-center gap-x-6 text-xs uppercase tracking-widest" style="color: var(--text-secondary);">
+                    <div>Michael Okpara University of Agriculture</div>
+                    <div class="flex items-center gap-x-1">
+                        <i class="fa-solid fa-certificate"></i>
+                        Dean’s List 2024–2025
+                    </div>
+                    <div>300 Level • Expected 2027</div>
+                </div>
+            </div>
+            
+            <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-[420px] lg:h-[420px]">
+                    <div class="absolute inset-0 border-2 border-dashed border-[var(--accent)]/20 rounded-full animate-[spin_25s_linear_infinite]"></div>
+                    <div class="w-full h-full rounded-full p-3 sm:p-4 border border-white/10 bg-black/40 backdrop-blur-3xl">
+                        <div class="w-full h-full rounded-full overflow-hidden ring-2 ring-offset-8 ring-offset-[var(--bg-primary)] ring-[var(--accent)]/30">
+                            <img src="IMG-20260328-WA0104.jpg" 
+                                 class="w-full h-full object-cover grayscale hover:grayscale-0 duration-1000" 
+                                 alt="Brasca Nnamdi C.">
+                        </div>
+                    </div>
+                    <div class="absolute -bottom-3 -right-3 sm:-bottom-4 sm:-right-4 glass px-5 py-3 rounded-3xl text-sm font-medium flex items-center gap-x-3 shadow-xl">
+                        <i class="fa-solid fa-microchip text-[var(--accent)]"></i>
+                        Currently architecting EEE + Frontend systems
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12" style="background-color: var(--bg-secondary);">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-semibold tracking-[3px] text-[var(--accent)]">01 • IDENTITY</span>
+                    <h2 class="text-4xl sm:text-5xl lg:text-6xl hero-font tracking-[-1px] mt-3 leading-none">
+                        Logic is beautiful.<br>Precision is art.
+                    </h2>
+                </div>
+                <div class="lg:col-span-7 max-w-2xl">
+                    <p class="text-lg sm:text-xl" style="color: var(--text-secondary);">
+                        I see the web as an electrical circuit: every component must be optimized, every connection must be reliable, and the final output must deliver both performance and delight.
+                    </p>
+                    <div class="mt-10 grid grid-cols-3 gap-6 text-center">
+                        <div>
+                            <div class="text-4xl font-semibold text-[var(--accent)]">300L</div>
+                            <div class="text-xs uppercase tracking-widest mt-1" style="color: var(--text-secondary);">Electrical &amp; Electronics Engineering</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-semibold text-[#d4af37]">12+</div>
+                            <div class="text-xs uppercase tracking-widest mt-1" style="color: var(--text-secondary);">Production-grade projects</div>
+                        </div>
+                        <div>
+                            <div class="text-4xl font-semibold">∞</div>
+                            <div class="text-xs uppercase tracking-widest mt-1" style="color: var(--text-secondary);">Systems thinking</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12">
+        <div class="max-w-screen-2xl mx-auto">
+            <span class="text-xs font-semibold tracking-[3px] text-[var(--accent)]">02 • CREDENTIALS</span>
+            <h2 class="text-4xl sm:text-5xl hero-font tracking-[-1px] mt-2">Academic Foundation</h2>
+            <div class="mt-12 sm:mt-16 relative max-w-3xl mx-auto">
+                <div class="space-y-16">
+                    <div class="flex gap-8 timeline-item relative">
+                        <div class="w-12 h-12 flex-shrink-0 rounded-2xl bg-[var(--accent)]/10 flex items-center justify-center text-2xl text-[var(--accent)]">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-baseline">
+                                <h4 class="text-2xl font-semibold">B.Eng Electrical &amp; Electronics Engineering</h4>
+                                <span class="text-emerald-400 text-sm font-medium">2023 — Present</span>
+                            </div>
+                            <p class="text-[#d4af37] text-lg">Michael Okpara University of Agriculture, Umudike (MOUAU)</p>
+                            <p class="mt-4" style="color: var(--text-secondary);">300 Level • GPA: 4.82/5.00 • Focus: Embedded Systems, Digital Logic Design, and High-Performance Web Architectures</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12" style="background-color: var(--bg-secondary);">
+        <div class="max-w-screen-2xl mx-auto">
+            <span class="text-xs font-semibold tracking-[3px] text-[var(--accent)]">03 • JOURNEY</span>
+            <h2 class="text-4xl sm:text-5xl hero-font tracking-[-1px] mt-2">Selected Experience</h2>
+            <div class="grid md:grid-cols-2 gap-8 mt-12">
+                <div class="glass p-8 rounded-3xl">
+                    <div class="uppercase text-xs tracking-widest mb-3" style="color: var(--text-secondary);">2025 — Present</div>
+                    <h4 class="font-semibold text-2xl">Frontend Systems Architect • MOUAU Tech Society</h4>
+                    <p class="mt-4 text-base" style="color: var(--text-secondary);">Led development of the university’s new academic portal. Reduced load time by 68% through performance-first architecture.</p>
+                    <div class="mt-8 flex flex-wrap gap-2">
+                        <span class="px-5 py-1 text-xs rounded-3xl bg-white/10">Next.js</span>
+                        <span class="px-5 py-1 text-xs rounded-3xl bg-white/10">TypeScript</span>
+                        <span class="px-5 py-1 text-xs rounded-3xl bg-white/10">Tailwind</span>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-3xl">
+                    <div class="uppercase text-xs tracking-widest mb-3" style="color: var(--text-secondary);">2024 — 2025</div>
+                    <h4 class="font-semibold text-2xl">Research Assistant • EEE Department</h4>
+                    <p class="mt-4 text-base" style="color: var(--text-secondary);">Developed interactive web-based circuit simulators for 400-level students. Increased engagement by 41%.</p>
+                    <div class="mt-8 flex flex-wrap gap-2">
+                        <span class="px-5 py-1 text-xs rounded-3xl bg-white/10">React</span>
+                        <span class="px-5 py-1 text-xs rounded-3xl bg-white/10">Three.js</span>
+                        <span class="px-5 py-1 text-xs rounded-3xl bg-white/10">MATLAB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12">
+        <div class="max-w-screen-2xl mx-auto">
+            <span class="text-xs font-semibold tracking-[3px] text-[var(--accent)]">04 • EXPERTISE</span>
+            <h2 class="text-4xl sm:text-5xl hero-font tracking-[-1px] mt-2">Technical Precision</h2>
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-14">
+                <div>
+                    <div class="flex justify-between items-baseline mb-6">
+                        <span class="uppercase text-sm font-semibold tracking-widest">Frontend Architecture</span>
+                        <span class="text-[var(--accent)] text-2xl font-semibold">96%</span>
+                    </div>
+                    <div class="skill-bar-bg"><div class="skill-progress" data-width="96%"></div></div>
+                    <p class="text-xs mt-3" style="color: var(--text-secondary);">Next.js • React • TypeScript • Tailwind • Framer Motion</p>
+                </div>
+                <div>
+                    <div class="flex justify-between items-baseline mb-6">
+                        <span class="uppercase text-sm font-semibold tracking-widest">Systems Engineering</span>
+                        <span class="text-[var(--accent)] text-2xl font-semibold">91%</span>
+                    </div>
+                    <div class="skill-bar-bg"><div class="skill-progress" data-width="91%"></div></div>
+                    <p class="text-xs mt-3" style="color: var(--text-secondary);">Digital Logic • Embedded Systems • MATLAB • Circuit Simulation</p>
+                </div>
+                <div>
+                    <div class="flex justify-between items-baseline mb-6">
+                        <span class="uppercase text-sm font-semibold tracking-widest">Performance &amp; SEO</span>
+                        <span class="text-[var(--accent)] text-2xl font-semibold">94%</span>
+                    </div>
+                    <div class="skill-bar-bg"><div class="skill-progress" data-width="94%"></div></div>
+                    <p class="text-xs mt-3" style="color: var(--text-secondary);">Core Web Vitals • Lighthouse • Technical SEO</p>
+                </div>
+                <div>
+                    <div class="flex justify-between items-baseline mb-6">
+                        <span class="uppercase text-sm font-semibold tracking-widest">Data Visualization</span>
+                        <span class="text-[var(--accent)] text-2xl font-semibold">89%</span>
+                    </div>
+                    <div class="skill-bar-bg"><div class="skill-progress" data-width="89%"></div></div>
+                    <p class="text-xs mt-3" style="color: var(--text-secondary);">D3.js • Three.js • Real-time dashboards</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12" style="background-color: var(--bg-secondary);">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="flex flex-col lg:flex-row justify-between items-end gap-6 mb-12">
+                <div>
+                    <span class="text-xs font-semibold tracking-[3px] text-[var(--accent)]">05 • SELECTED WORK</span>
+                    <h2 class="text-4xl sm:text-5xl hero-font tracking-[-1px]">Engineered Solutions</h2>
+                </div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="project-card glass rounded-3xl overflow-hidden">
+                    <div class="h-64 bg-gradient-to-br from-[#00d4ff]/10 to-transparent flex items-center justify-center relative">
+                        <div class="text-8xl text-[#00d4ff]/10 font-black hero-font">ALi</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="uppercase text-xs mb-2" style="color: var(--text-secondary);">Academic Platform</div>
+                        <h3 class="text-2xl font-semibold">Academic Logic Interface (ALi)</h3>
+                        <p class="mt-4 text-base" style="color: var(--text-secondary);">Interactive curriculum delivery system used by 2,400+ students.</p>
+                        <div class="mt-8 flex justify-between items-center text-xs">
+                            <div class="flex gap-x-4">
+                                <span class="text-[var(--accent)]">Next.js</span>
+                                <span class="text-[#d4af37]">Supabase</span>
+                            </div>
+                            <a href="#" class="flex items-center text-white text-xs font-medium">CASE STUDY →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card glass rounded-3xl overflow-hidden">
+                    <div class="h-64 bg-gradient-to-br from-amber-300/10 to-transparent flex items-center justify-center relative">
+                        <div class="text-8xl text-amber-300/10 font-black hero-font">SEA</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="uppercase text-xs mb-2" style="color: var(--text-secondary);">Technical SEO Architecture</div>
+                        <h3 class="text-2xl font-semibold">Search Engine Architecture (SEA)</h3>
+                        <p class="mt-4 text-base" style="color: var(--text-secondary);">Custom indexing framework that increased organic discovery by 340%.</p>
+                        <div class="mt-8 flex justify-between items-center text-xs">
+                            <div class="flex gap-x-4">
+                                <span class="text-[var(--accent)]">TypeScript</span>
+                                <span class="text-[#d4af37]">Astro</span>
+                            </div>
+                            <a href="#" class="flex items-center text-white text-xs font-medium">CASE STUDY →</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card glass rounded-3xl overflow-hidden">
+                    <div class="h-64 bg-gradient-to-br from-purple-400/10 to-transparent flex items-center justify-center relative">
+                        <div class="text-8xl text-purple-400/10 font-black hero-font">CIRCUIT</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="uppercase text-xs mb-2" style="color: var(--text-secondary);">Embedded Systems Tool</div>
+                        <h3 class="text-2xl font-semibold">CircuitForge Simulator</h3>
+                        <p class="mt-4 text-base" style="color: var(--text-secondary);">Web-based digital logic simulator used by 600+ students.</p>
+                        <div class="mt-8 flex justify-between items-center text-xs">
+                            <div class="flex gap-x-4">
+                                <span class="text-[var(--accent)]">React + Three.js</span>
+                                <span class="text-[#d4af37]">WebAssembly</span>
+                            </div>
+                            <a href="#" class="flex items-center text-white text-xs font-medium">CASE STUDY →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12">
+        <div class="max-w-screen-2xl mx-auto">
+            <span class="text-xs font-semibold tracking-[3px] text-[var(--accent)]">06 • REFERENCES</span>
+            <h2 class="text-4xl sm:text-5xl hero-font tracking-[-1px] mt-2">What they say</h2>
+            <div class="grid lg:grid-cols-3 gap-8 mt-12">
+                <div class="glass p-8 rounded-3xl">
+                    <p class="italic text-base" style="color: var(--text-secondary);">"Brasca doesn’t just write code — he engineers systems. His Academic Logic Interface transformed how we deliver curriculum at MOUAU."</p>
+                    <div class="mt-12 flex items-center gap-x-4">
+                        <div class="font-medium">Prof. Chukwudi Okoro</div>
+                        <div class="text-xs" style="color: var(--text-secondary);">Head of Department, EEE</div>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-3xl">
+                    <p class="italic text-base" style="color: var(--text-secondary);">"The level of performance thinking he brings to frontend is rare. Our department portal now loads faster than most corporate platforms."</p>
+                    <div class="mt-12 flex items-center gap-x-4">
+                        <div class="font-medium">Dr. Adaobi Eze</div>
+                        <div class="text-xs" style="color: var(--text-secondary);">Director of ICT, MOUAU</div>
+                    </div>
+                </div>
+                <div class="glass p-8 rounded-3xl">
+                    <p class="italic text-base" style="color: var(--text-secondary);">"Brasca turned a complex research indexing problem into an elegant, maintainable system."</p>
+                    <div class="mt-12 flex items-center gap-x-4">
+                        <div class="font-medium">Engr. Kingsley Nwosu</div>
+                        <div class="text-xs" style="color: var(--text-secondary);">Lead Researcher • NSE</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 sm:py-28 px-5 sm:px-8 lg:px-12 bg-black light:bg-white">
+        <div class="max-w-screen-2xl mx-auto text-center">
+            <h2 class="text-6xl sm:text-7xl lg:text-[110px] hero-font tracking-[-4px] leading-none mb-12">
+                Let’s build something<br>that matters<span class="text-[var(--accent)]">.</span>
+            </h2>
+            
+            <a href="mailto:brascannamdi@gmail.com" 
+               class="inline-flex items-center gap-x-4 text-2xl font-medium border border-white/30 hover:border-[var(--accent)] rounded-3xl px-12 py-8 mb-16">
+                nnamdibrasca@gmail.com 
+                <i class="fa-solid fa-arrow-right text-4xl"></i>
+            </a>
+            
+            <!-- Social Buttons - exactly styled like the very first portfolio -->
+            <div class="flex justify-center gap-8 sm:gap-12 flex-wrap">
+                
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/share/1KWuMj38vg/" class="group flex flex-col items-center gap-4 social-button">
+                    <div class="w-20 h-20 glass rounded-full flex items-center justify-center group-hover:bg-blue-600">
+                        <i class="fa-brands fa-facebook-f text-4xl"></i>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest" style="color: var(--text-secondary);">Facebook</span>
+                </a>
+                
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/brasca046?igsh=MWd5ZXYxcDY2aHd3eQ==" class="group flex flex-col items-center gap-4 social-button">
+                    <div class="w-20 h-20 glass rounded-full flex items-center justify-center group-hover:bg-gradient-to-tr group-hover:from-yellow-400 group-hover:to-pink-600">
+                        <svg class="w-7 h-7 stroke-white fill-none" viewBox="0 0 24 24" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest" style="color: var(--text-secondary);">Instagram</span>
+                </a>
+                
+                <!-- GitHub -->
+                <a href="https://github.com/BrascaCode" class="group flex flex-col items-center gap-4 social-button">
+                    <div class="w-20 h-20 glass rounded-full flex items-center justify-center group-hover:bg-zinc-800">
+                        <svg class="w-7 h-7 fill-white" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest" style="color: var(--text-secondary);">GitHub</span>
+                </a>
+                
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/brasca-nnamdi-94208b397?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" class="group flex flex-col items-center gap-4 social-button">
+                    <div class="w-20 h-20 glass rounded-full flex items-center justify-center group-hover:bg-cyan-600">
+                        <svg class="w-7 h-7 fill-white" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest" style="color: var(--text-secondary);">LinkedIn</span>
+                </a>
+                
+                <!-- X (Twitter) -->
+                <a href="https://x.com/BrascaNnam62808?s=09" class="group flex flex-col items-center gap-4 social-button">
+                    <div class="w-20 h-20 glass rounded-full flex items-center justify-center group-hover:bg-black">
+                        <i class="fa-brands fa-x-twitter text-4xl"></i>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest" style="color: var(--text-secondary);">X / Twitter</span>
+                </a>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-white/10 text-center text-xs tracking-widest" style="color: var(--text-secondary);">
+        © 2026 Brasca Nnamdi Chukwuebuka • Michael Okpara University of Agriculture, Umudike<br>
+        Engineered with precision. Designed with purpose.
+    </footer>
+
+
+<div class="py-10 px-5 border-t border-white/10 bg-[var(--bg-primary)]">
+    <div class="max-w-screen-2xl mx-auto text-center">
+        
+        <!-- Premium Glass CTA Button -->
+        <a href="https://brascacodesv2.netlify.app/" 
+           target="_blank"
+           class="group inline-flex items-center gap-x-6 px-10 sm:px-14 py-6 rounded-3xl glass text-xl font-semibold tracking-[-0.5px] hover:scale-[1.03] hover:shadow-2xl hover:shadow-cyan-500/20">
+            
+            <!-- Icon -->
+            <div class="w-9 h-9 flex items-center justify-center text-3xl text-[var(--accent)] group-hover:rotate-12">
+                <i class="fa-solid fa-briefcase"></i>
+            </div>
+            
+            <!-- Main Text -->
+            <div class="text-left">
+                <span class="block text-2xl sm:text-3xl hero-font">Discover Brasca Codes</span>
+                <span class="text-sm sm:text-base uppercase tracking-[1.5px] text-[var(--text-secondary)]">Full Brand Portfolio • View more about us</span>
+            </div>
+            
+            <!-- Arrow -->
+            <i class="fa-solid fa-arrow-right text-3xl group-hover:translate-x-2"></i>
+            
+            <!-- Badge -->
+            <div class="hidden sm:flex items-center gap-x-1 px-4 h-8 text-xs font-bold uppercase tracking-widest bg-[var(--accent)] text-black rounded-3xl">
+                NEW
+            </div>
+        </a>
+        
+        <p class="mt-6 text-xs uppercase tracking-widest text-[var(--text-secondary)]">
+            Official brand showcase • Brasca Nnamdi Chukwuebuka
+        </p>
+    </div>
+</div>
+
+<div class="fixed bottom-8 right-8 z-[9999]">
+    <a href="https://https://brascacodesv2.netlify.app/" target="_blank"
+       class="flex items-center gap-x-3 px-7 py-4 rounded-3xl glass shadow-2xl text-lg font-semibold hover:scale-110">
+        <i class="fa-solid fa-briefcase"></i>
+        <span>Brasca Codes Brand Portfolio</span>
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    </a>
+</div>
+
+    <script>
+        // Mobile menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburger = document.getElementById('hamburger-icon');
+        let isOpen = false;
+        
+        mobileBtn.addEventListener('click', () => {
+            isOpen = !isOpen;
+            if (isOpen) {
+                mobileMenu.classList.remove('hidden');
+                hamburger.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                hamburger.classList.replace('fa-xmark', 'fa-bars');
+            }
+        });
+        
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        
+        function setTheme(isLight) {
+            if (isLight) {
+                document.documentElement.classList.add('light');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.remove('light');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+        
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') setTheme(true);
+        else setTheme(false);
+        
+        themeToggle.addEventListener('click', () => {
+            const isLight = document.documentElement.classList.contains('light');
+            setTheme(!isLight);
+        });
+        
+        // Custom cursor
+        const cursor = document.getElementById('custom-cursor');
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth >= 1024) {
+                cursor.style.left = `${e.clientX}px`;
+                cursor.style.top = `${e.clientY}px`;
+            }
+        });
+        
+        // Hover effects for cursor
+        document.querySelectorAll('a, button, .glass, .project-card, .social-button').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                if (window.innerWidth >= 1024) {
+                    cursor.style.transform = 'scale(3)';
+                    cursor.style.borderColor = '#d4af37';
+                }
+            });
+            el.addEventListener('mouseleave', () => {
+                if (window.innerWidth >= 1024) {
+                    cursor.style.transform = 'scale(1)';
+                    cursor.style.borderColor = 'var(--accent)';
+                }
+            });
+        });
+        
+        // Scroll reveal
+        function handleReveal() {
+            document.querySelectorAll('.reveal').forEach(reveal => {
+                const rect = reveal.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 120) reveal.classList.add('active');
+            });
+        }
+        window.addEventListener('scroll', handleReveal);
+        
+        // Skill bars
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bar = entry.target;
+                    bar.style.width = bar.dataset.width || '0%';
+                }
+            });
+        }, { threshold: 0.7 });
+        
+        document.querySelectorAll('.skill-progress').forEach(bar => skillObserver.observe(bar));
+        
+        setTimeout(() => handleReveal(), 600);
+        
+        console.log('%c✅ Brasca Codes Portfolio — Fully responsive on mobile & desktop | Dark/Light mode + All social buttons added', 'color:#00d4ff; font-family:monospace; font-size:11px');
+    </script>
+</body>
+</html>
